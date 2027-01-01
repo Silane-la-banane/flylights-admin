@@ -22,3 +22,11 @@ npm run dev
 Pour tester localement, l’origine affichée par Vite doit être autorisée temporairement dans la configuration CORS de l’API. Aucun proxy CORS n’est utilisé par ce projet.
 
 Créer un build statique avec `npm run build`. Le contenu généré dans `dist/` peut être déployé sur l’hébergement du site d’administration.
+
+## Conteneur local
+
+```bash
+docker compose up --build
+```
+
+L'interface est disponible sur `http://localhost:8081`. Les origines locales `http://localhost:8081`, `http://localhost:5173` et `http://localhost:4173` doivent être ajoutées temporairement à `ADMIN_ORIGINS` côté API par le propriétaire, puis retirées après la session de test.
