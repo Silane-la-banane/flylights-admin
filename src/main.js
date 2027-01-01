@@ -15,7 +15,6 @@ let counts = { en_attente: 0, acceptee: 0, refusee: 0 };
 let offset = 0;
 let loading = false;
 let refreshing = null;
-let selectedRequest = null;
 let loginMessage = "";
 
 function clearSession() {
@@ -23,7 +22,6 @@ function clearSession() {
   adminMail = "";
   clearToken();
   requests = [];
-  selectedRequest = null;
 }
 
 function setToken(value) {
@@ -164,7 +162,6 @@ async function renderApp() {
     button.append(el("span", "", tabLabels[status]), el("span", "tab-count", String(counts[status])));
     button.addEventListener("click", () => {
       activeStatus = status;
-      selectedRequest = null;
       offset = 0;
       requests = [];
       renderApp();
@@ -320,7 +317,6 @@ function detailSection(title, entries) {
 }
 
 function renderDetail(request) {
-  selectedRequest = request;
   stopAutoRefresh();
   setAppContent(el("main", "app-shell"));
   const shell = app.firstElementChild;
