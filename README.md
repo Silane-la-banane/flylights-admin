@@ -38,3 +38,4 @@ L'interface est disponible sur `http://localhost:8081`. Les origines locales `ht
 - [Pipeline CI/CD](docs/ci-cd.md)
 - [Conteneurisation](docs/containerisation.md)
 - [État du projet](docs/gestion-de-projet/etat-du-projet.md)
+- [Déploiement](docs/deploiement/README.md)

@@ -5,7 +5,13 @@ const browserGlobals = {
   localStorage: "readonly", fetch: "readonly", Event: "readonly",
   HTMLDialogElement: "readonly", navigator: "readonly", console: "readonly"
 };
-const nodeGlobals = { process: "readonly", __dirname: "readonly", URL: "readonly" };
+const nodeGlobals = {
+  process: "readonly",
+  __dirname: "readonly",
+  URL: "readonly",
+  setTimeout: "readonly",
+  clearTimeout: "readonly"
+};
 
 export default [
   { ignores: ["dist/**", "coverage/**", "node_modules/**", "docs/**"] },
