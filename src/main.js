@@ -1,9 +1,13 @@
 import "./styles.css";
+import { api, configureApi } from "./api.js";
+import { formatDate } from "./format.js";
+import { clearToken, getToken, setToken as storeToken } from "./session.js";
 
 const API_URL = (import.meta.env.VITE_API_URL || "https://api.flylights.space").replace(/\/$/, "");
 const app = document.querySelector("#app");
+configureApi(API_URL, () => renderLogin("Votre session a expiré, reconnectez-vous"));
 
-let token = sessionStorage.getItem("flylights_admin_token");
+let token = getToken();
 let adminMail = "";
 let activeStatus = "en_attente";
 let requests = [];
@@ -14,85 +18,21 @@ let refreshing = null;
 let selectedRequest = null;
 let loginMessage = "";
 
-class ApiError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
-async function api(path, options = {}) {
-  const headers = { "Accept": "application/json" };
-  if (options.body !== undefined) headers["Content-Type"] = "application/json";
-  if (token) headers["Authorization"] = `Bearer ${token}`;
-
-  let response;
-  try {
-    response = await fetch(`${API_URL}${path}`, { ...options, headers });
-  } catch {
-    throw new ApiError(0, "Connexion impossible");
-  }
-
-  let data = null;
-  const text = await response.text();
-  if (text) {
-    try {
-      data = JSON.parse(text);
-    } catch {
-      data = null;
-    }
-  }
-
-  if (!response.ok) {
-    if (response.status === 401 && path !== "/admin/login") {
-      clearSession();
-      window.setTimeout(() => renderLogin("Votre session a expiré, reconnectez-vous"), 0);
-      throw new ApiError(401, "Votre session a expiré, reconnectez-vous");
-    }
-    if (response.status === 500) throw new ApiError(500, "Erreur serveur, réessayez");
-    throw new ApiError(response.status, data?.erreur || "Une erreur est survenue");
-  }
-  return data;
-}
-
 function clearSession() {
   token = null;
   adminMail = "";
-  sessionStorage.removeItem("flylights_admin_token");
+  clearToken();
   requests = [];
   selectedRequest = null;
 }
 
 function setToken(value) {
   token = value;
-  if (value) sessionStorage.setItem("flylights_admin_token", value);
-  else sessionStorage.removeItem("flylights_admin_token");
+  storeToken(value);
 }
 
 function escapeForDom(value) {
   return String(value ?? "");
-}
-
-function formatDate(value, dateOnly = false) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  if (dateOnly) {
-    return new Intl.DateTimeFormat("fr-FR", {
-      timeZone: "UTC",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric"
-    }).format(date);
-  }
-  return `${new Intl.DateTimeFormat("fr-FR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "UTC"
-  }).format(date)} UTC`;
 }
 
 function el(tag, className, text) {
@@ -486,7 +426,7 @@ function openModal(titleText, bodyNode, confirmText, confirmAction, tone = "prim
   return { dialog, confirm };
 }
 
-function openAcceptDialog(request) {
+export function openAcceptDialog(request) {
   const body = el("div", "modal-body");
   const name = `${request.prenom || ""} ${request.nom}`.trim();
   const target = request.type === "compagnie"
@@ -567,7 +507,7 @@ function openAcceptDialog(request) {
   }, "primary");
 }
 
-function openRefuseDialog(request) {
+export function openRefuseDialog(request) {
   const body = el("div", "modal-body");
   body.append(el("p", "decision-warning",
     "Ce texte sera envoyé au demandeur. N'y mettez pas de note interne."));
