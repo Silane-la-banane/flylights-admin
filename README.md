@@ -30,3 +30,11 @@ docker compose up --build
 ```
 
 L'interface est disponible sur `http://localhost:8081`. Les origines locales `http://localhost:8081`, `http://localhost:5173` et `http://localhost:4173` doivent être ajoutées temporairement à `ADMIN_ORIGINS` côté API par le propriétaire, puis retirées après la session de test.
+
+## Documentation
+
+- [Conception](docs/conception/enchainement-ecrans.md)
+- [Plan de tests](docs/tests/plan-de-tests.md)
+- [Pipeline CI/CD](docs/ci-cd.md)
+- [Conteneurisation](docs/containerisation.md)
+- [État du projet](docs/gestion-de-projet/etat-du-projet.md)
