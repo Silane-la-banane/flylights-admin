@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, getByRole, getByText, screen } from "@testing-library/dom";
+import { fireEvent, getByRole, getByText } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 
 function mockResponse(status, body = "") {
