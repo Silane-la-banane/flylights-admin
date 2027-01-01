@@ -14,6 +14,6 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: cd dist && tar -czf ../flylights-admin-${GITHUB_REF_NAME}.tar.gz .
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: flylights-admin-${{ github.ref_name }}.tar.gz
